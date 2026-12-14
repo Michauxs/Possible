@@ -91,10 +91,12 @@ enum ParryResultType : Int {
     case injured
     case beDestroyed//
     case beStolen
-    /***/
+    /** */
     case gain
 }
 
+     
+     
 // MARK: -- Poker - poker
 enum PokerColor : Int {
     case unknown = 0
@@ -208,9 +210,12 @@ enum MoveDirection : Int {
     case right = 3
 }
 
-//enum CycleState {
-//    case blank
-//    case leader
-//    case responder
-//    case active
-//}
+enum HeroTodoType {
+    case blank
+    //顺序
+    case sequence
+    //循环
+    case loop
+    //比较
+    case comparison
+}

@@ -181,6 +181,8 @@ class MXSOneAction {
         effect.reset()
         aFunc = .unknown
         pokers.removeAll()
+        
+        aimClear()
     }
     
     //MARK: - init

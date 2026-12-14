@@ -9,20 +9,6 @@
 import UIKit
 import Foundation
 
-class HeroDoneNote {
-    var from:MXSHero = MXSHeroCmd.shared.getNewBlankHero()
-    var recver:MXSHero = MXSHeroCmd.shared.getNewBlankHero()
-    weak var action:MXSOneAction?
-    
-    init() {
-        
-    }
-    init(from: MXSHero, recver: MXSHero, action: MXSOneAction) {
-        self.from = from
-        self.recver = recver
-        self.action = action
-    }
-}
 
 class MXSJudge {
     /**  ==> leader ==>
@@ -203,19 +189,20 @@ class MXSJudge {
         if action.aimType == .aoe || action.aimType == .all {
             action.aimClear()
             //清除重新按序号加入全体（是否包含leader）
+            MXSLog("MXSJudge ----------------------> leader call group: start")
             var byone = action.aimType == .all ? 0 : 1
             while byone < subject.count {
-                let next_index = (flowNote + byone)%subject.count
+                let next_index = (flowNote + byone) % subject.count
                 let hero = subject[next_index]
                 action.aimAppend(hero)
                 
+                MXSLog("MXSJudge ----------------------> leader call " + "\(byone): " + "\(hero.name)")
                 byone+=1
             }
-            MXSLog("MXSJudge ----------------------> leader call group")
+            MXSLog("MXSJudge ----------------------> leader call group: done")
         }
-        
-        //未指定=指定自己
-        if action.aFunc == .remedy && action.aim.count == 0 {
+        else if action.aFunc == .remedy && action.aim.count == 0 {
+            //未指定=指定自己
             MXSLog(self.leader!.name, "remedy self")
             action.aimAppend(leader!)
         }
@@ -225,6 +212,7 @@ class MXSJudge {
         for item in action.aim {
             tmp.append(HeroDoneNote(from: action.belong!, recver: item, action: action))
         }
+        //一组aim，最先加入的需要最早出栈
         replyStack.append(contentsOf: tmp.reversed())
     }
     

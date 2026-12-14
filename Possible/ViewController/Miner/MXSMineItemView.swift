@@ -9,7 +9,7 @@
 import UIKit
 
 class MXSMineItemView: MXSBaseView {
-    weak var owner: MXSMinerController?
+    weak var owner: MXSViewController?
     
     enum MineState : Int {
         case unknown = 0
@@ -115,7 +115,8 @@ class MXSMineItemView: MXSBaseView {
     
     override func selfTaped() {
 //        self.control?.MXSFuncMapCmd.callFunction(byName: "mineViewTaped:", withPara: self)
-        self.owner?.mineViewTaped(args: self)
+//        self.owner?.mineViewTaped(args: self)
+        self.owner?.function("mineViewTaped", args: ["view":self])
     }
     
     

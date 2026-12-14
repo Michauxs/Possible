@@ -33,13 +33,15 @@ class MXSRBlockController: MXSViewController {
     
     
     //MARK: - Method
-    override func packageFunctionName() {
-//        MXSFuncMapCmd.functionMapVoid["timerCmdRunAction"] = timerCmdRunAction
-//        MXSFuncMapCmd.functionVoid1 = timerCmdRunAction
+    override func function(_ name: String, args: [String : Any]) {
+        if name == "timerCmdRunAction" {
+            timerCmdRunAction()
+        }
     }
     
+    
     var secondCount: Int = 0
-    override func timerCmdRunAction() {
+    func timerCmdRunAction() {
         if longPressLink == true {
             
         }

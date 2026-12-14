@@ -71,8 +71,8 @@ class MXSPokerCmd {
         let color:Array<PokerColor> = [.heart, .spade, .club, .diamond]
 //        let action:Array<PokerFunc> = [.duel, .remedy, .attack, .attack, .attack, .dodge, .dodge, .dodge, .steal, .JieDao, .destroy, .remedy, .detect,
 //                                       .duel, .warFire, .warFire, .arrowes, .arrowes, .attack, .attack, .dodge, .steal, .JieDao, .destroy, .remedy, .detect]
-        let action:Array<PokerFunc> = [.steal, .steal, .steal, .steal, .attack, .dodge, .dodge, .dodge, .steal, .steal, .destroy, .steal, .steal,
-                                       .steal, .steal, .steal, .steal, .arrowes, .attack, .steal, .dodge, .steal, .steal, .destroy, .steal, .steal]
+        let action:Array<PokerFunc> = [.warFire, .warFire, .warFire, .warFire, .warFire, .dodge, .dodge, .dodge, .arrowes, .arrowes, .destroy, .arrowes, .arrowes,
+                                       .arrowes, .arrowes, .arrowes, .arrowes, .arrowes, .attack, .arrowes, .dodge, .arrowes, .arrowes, .destroy, .arrowes, .arrowes]
         
         for index in 0..<13*2 {
             let poker_numb = (index%13) + 1

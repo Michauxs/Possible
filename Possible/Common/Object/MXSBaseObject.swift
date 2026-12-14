@@ -10,7 +10,25 @@ import UIKit
 import Foundation
 
 class MXSBaseObject {
-
-    
     
 }
+
+
+protocol CallbackProtocol {
+    //var name: String { get }
+    func function(_ name: String, args: [String: Any])
+    func function_back(_ name: String, args: [String: Any]) -> Any
+}
+
+// 协议扩展提供默认实现
+//extension CallbackProtocol {
+//    func function(_ name: String, args: [String: Any]) {
+//        
+//    }
+//    
+//    func function_back(_ name: String, args: [String: Any]) -> Any {
+//        return 0
+//    }
+//}
+
+

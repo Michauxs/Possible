@@ -118,7 +118,7 @@ class MXSTimerCmd {
         for note in monitors {
             if let vc = note.vc {
 //                MXSLog(vc, "Timer.note.vc")
-                vc.timerCmdRunAction()
+                vc.function("timerCmdRunAction", args: [:])
 //                let func1 = vc.MXSFuncMapCmd.functionVoid1
 //                func1!()
 //                vc.MXSFuncMapCmd.callFunction(byName: "timerCmdRunAction")

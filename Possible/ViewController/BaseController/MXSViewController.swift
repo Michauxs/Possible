@@ -7,9 +7,18 @@
 //
 
 import UIKit
+import Foundation
 
-class MXSViewController: UIViewController {
 
+class MXSViewController: UIViewController, CallbackProtocol {
+    func function(_ name: String, args: [String: Any]) {
+        
+    }
+    
+    func function_back(_ name: String, args: [String: Any]) -> Any {
+        return 0
+    }
+    
     lazy var maskTipView:MXSTIPMask = {
         return MXSTIPMask.init()
     }()
@@ -32,7 +41,6 @@ class MXSViewController: UIViewController {
         super.viewDidLoad()
         self.view.backgroundColor = UIColor.init(100, 100, 120)
         
-        packageFunctionName()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -92,10 +100,6 @@ class MXSViewController: UIViewController {
     func add(a: Int, b: Int) -> Int {
         return a + b
     }
-    
-    
-    //MARK: - Common Function
-    func timerCmdRunAction() {}
     
     
     //MARK: - NetServ

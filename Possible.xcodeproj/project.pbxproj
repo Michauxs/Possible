@@ -48,6 +48,7 @@
 		7669BEE825C8EC660093ECFF /* MXSTIPMask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7669BEE725C8EC660093ECFF /* MXSTIPMask.swift */; };
 		766C3F3925243814002819E6 /* MXSJudge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766C3F3825243814002819E6 /* MXSJudge.swift */; };
 		766C3F3B25245235002819E6 /* MXSOneAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766C3F3A25245235002819E6 /* MXSOneAction.swift */; };
+		7679E95C30CFC68300D7ED3A /* HeroDoneNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7679E95B30CFC68300D7ED3A /* HeroDoneNote.swift */; };
 		76963DC524FC922200007D9F /* MXSLeadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76963DC424FC922200007D9F /* MXSLeadingView.swift */; };
 		76963DC924FE3B5100007D9F /* MXSNetServCmd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76963DC824FE3B5100007D9F /* MXSNetServCmd.swift */; };
 		76963DCB24FF388900007D9F /* MXSLobbyController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76963DCA24FF388900007D9F /* MXSLobbyController.swift */; };
@@ -149,6 +150,7 @@
 		7669BEE725C8EC660093ECFF /* MXSTIPMask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MXSTIPMask.swift; sourceTree = "<group>"; };
 		766C3F3825243814002819E6 /* MXSJudge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MXSJudge.swift; sourceTree = "<group>"; };
 		766C3F3A25245235002819E6 /* MXSOneAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MXSOneAction.swift; sourceTree = "<group>"; };
+		7679E95B30CFC68300D7ED3A /* HeroDoneNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroDoneNote.swift; sourceTree = "<group>"; };
 		76963DC424FC922200007D9F /* MXSLeadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MXSLeadingView.swift; sourceTree = "<group>"; };
 		76963DC824FE3B5100007D9F /* MXSNetServCmd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MXSNetServCmd.swift; sourceTree = "<group>"; };
 		76963DCA24FF388900007D9F /* MXSLobbyController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MXSLobbyController.swift; sourceTree = "<group>"; };
@@ -505,6 +507,7 @@
 			isa = PBXGroup;
 			children = (
 				766C3F3825243814002819E6 /* MXSJudge.swift */,
+				7679E95B30CFC68300D7ED3A /* HeroDoneNote.swift */,
 				766C3F3A25245235002819E6 /* MXSOneAction.swift */,
 				764B9DAB280EA3830003364B /* MXSEffect.swift */,
 			);
@@ -768,6 +771,7 @@
 				76CEB0222BD903DF00BB2625 /* MXSRBlockCmd.swift in Sources */,
 				764DE64D25020B7C00409586 /* MXSLabel.swift in Sources */,
 				7697A5C624ECBC1E00FB93A6 /* MXSPokerView.swift in Sources */,
+				7679E95C30CFC68300D7ED3A /* HeroDoneNote.swift in Sources */,
 				76053DDC24E39C90001860E7 /* MXSViewController.swift in Sources */,
 				76963DC524FC922200007D9F /* MXSLeadingView.swift in Sources */,
 				76E9D0F42646401400D6E5C4 /* MXSPVPClientController.swift in Sources */,
@@ -968,7 +972,7 @@
 				INFOPLIST_FILE = Possible/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Possible;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.card-games";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -992,7 +996,7 @@
 				INFOPLIST_FILE = Possible/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Possible;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.card-games";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

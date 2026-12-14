@@ -182,34 +182,40 @@ class MXSHero {
     lazy var picked: [MXSPoker] = []
     func pickPoker(_ poker:MXSPoker) {
         picked.append(poker)
-        self.transTheAction()
+        self.kneadTheAction()
     }
     func pickPokers(_ pokers:[MXSPoker]) {
         for poker in pokers {
             picked.append(poker)
         }
-        self.transTheAction()
+        self.kneadTheAction()
     }
     func freePoker(_ poker:MXSPoker) {
         picked.removeAll(where: { $0 === poker })
-        self.transTheAction()
+        self.kneadTheAction()
     }
-    func transTheAction() {
+    
+    /**揉制整合action对外输出 knead*/
+    func kneadTheAction() {
         if picked.count > 0 {
             let pok = picked.first!
             holdAction?.aFunc = pok.funcGuise
+            if holdAction?.aimType == .aoe {
+                holdAction?.aimClear()
+            }
         }
         else {
             holdAction?.reset()
         }
     }
+    
     func losePokers(_ pokers:[MXSPoker]) {
         MXSJudge.cmd.record(pokers: pokers, toAction: self.holdAction!)
         
         for poker in pokers {
             ownPokers.removeAll(where: { $0 === poker })
             poker.state = .pass
-            MXSLog(name+" lose poker = ", poker)
+            //MXSLog(name+" lose poker = ", poker.funcFate)
         }
         
         self.graspCount = ownPokers.count
@@ -285,7 +291,6 @@ class MXSHero {
             reBlock(holdAction!.aim, .passed, pokers)
         }
         
-        /*------------------------------*/
         self.picked.removeAll() // giveup
     }
     
@@ -398,14 +403,14 @@ class MXSHero {
                 MXSLog(random!, "The poker will awayfrom ")
                 reBlock(.beStolen, [random!], .awayfrom, callback)
             }
-            else { replyResult(.unknown, [], .unknown, callback) }
+            else { reBlock(.unknown, [], .unknown, callback) }
             
         case .destroy:
             let random = hero.rollRandomPoker()
             if random != nil {
                 reBlock(.beDestroyed, [random!], .passed, callback)
             }
-            else { replyResult(.unknown, [], .unknown, callback) }
+            else { reBlock(.unknown, [], .unknown, callback) }
             
         case .none:
             break

@@ -235,7 +235,6 @@ class MXSPuddleItem: MXSBaseView {
     
     override func selfTaped() {
         if self.state == 0 { return }
-//        self.control?.MXSFuncMapCmd.callFunction(byName: "mineViewTaped:", withPara: self)
         self.owner?.puddleItemTaped(args: self)
     }
     

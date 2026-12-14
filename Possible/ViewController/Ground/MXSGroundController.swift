@@ -152,6 +152,8 @@ class MXSGroundController: MXSViewController {
     }
     
     var aimSignDict:[String:CAShapeLayer] = [:]
+    
+    /*指向动画*/
     func oneAimAnother(from:MXSHero, to:MXSHero) {
         let layer = aimSignDict[from.name+to.name]
         
@@ -337,6 +339,11 @@ class MXSGroundController: MXSViewController {
             return
         }
         //TODO: - tap oneself -> return
+        
+        //aoe禁止选择 someone
+        if player.holdAction?.aimType == .aoe {
+            return
+        }
         
         let hero = heroView.belong!
         if heroView.signStatus == .selected {

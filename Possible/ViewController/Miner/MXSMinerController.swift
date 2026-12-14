@@ -43,15 +43,18 @@ class MXSMinerController: MXSViewController {
         self.layoutMine()
     }
     
-    func mineViewTaped(args: Any) {
+    override func function(_ name: String, args: [String : Any]) {
+        if name == "mineViewTaped" {
+            let view = args["view"] as! MXSMineItemView
+            mineViewTaped(view: view)
+        }
+    }
+    
+    func mineViewTaped(view: MXSMineItemView) {
         MXSLog("mineViewTaped")
-        let view = args as! MXSMineItemView
         if (mineHolder != nil) { mineHolder!.selected = false }
         view.selected = true
         mineHolder = view
-    }
-    override func packageFunctionName() {
-        MXSFuncMapCmd.functionMapPara["mineViewTaped:"] = mineViewTaped
     }
     
     @objc func didGradeBtnClick() {
@@ -302,7 +305,7 @@ class MXSMinerController: MXSViewController {
         }
         
         let view = minePackage[row_will*numberOfRow+col_will]
-        self.mineViewTaped(args: view)
+        self.mineViewTaped(view: view)
     }
     
     @objc func didSignBtnClick() {
